@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bem vindo a bilioteca!</title>
+</head>
+<body>
+    <table>
+        <thead>
+            <tr>
+                <th>título</th>
+                <th>descrição</th>
+                <th>autor</th>
+                <th>ano de lançamento</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+                <tr>
+                    <td>{{ livro.titulo }}</td>
+                    <td>{{ livro.descricao }}</td>
+                    <td>{{ livro.autor }}</td>
+                    <td>{{ livro.ano }}</td>
+                    <td><a href="{% url 'atualizar' livro.id %}">editar</a></td>
+                    <td><form action="{% url 'deletar' livro.id %}" method="POST">
+                        {% csrf_token %}
+                        <input type="submit" value="deletar">
+                    </form></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{% url 'adicionar' %}">Adicionar livro</a>
+</body>
+</html>
